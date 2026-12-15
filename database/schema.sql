@@ -1,0 +1,10 @@
+-- Schema only; no production records.
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET time_zone = "+00:00";
+SET NAMES utf8mb4;
+CREATE TABLE books (book_id int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY, book_title varchar(255) DEFAULT NULL, book_author varchar(255) DEFAULT NULL, book_pubdate varchar(255) DEFAULT NULL, book_description varchar(255) DEFAULT NULL, book_price double DEFAULT NULL, book_img_path varchar(255) DEFAULT NULL, made_by int(11) DEFAULT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE book_category (category_id int(11) NOT NULL, book_id int(11) DEFAULT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE users (user_id int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY, user_name varchar(255) DEFAULT NULL, user_email varchar(255) DEFAULT NULL, user_password varchar(255) DEFAULT NULL, user_description varchar(255) DEFAULT NULL, user_img_path varchar(255) DEFAULT NULL, user_type int(11) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE customer_feedbacks (feedback_id int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY, user_id int(11) DEFAULT NULL, feedback_message varchar(255) DEFAULT NULL, feedback_rating int(5) DEFAULT NULL, feedback_date varchar(255) DEFAULT curdate(), KEY user_id (user_id), CONSTRAINT user_id FOREIGN KEY (user_id) REFERENCES users (user_id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE save_books (saved_id int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY, user_id int(11) DEFAULT NULL, book_id int(11) DEFAULT NULL, save_quantity int(11) DEFAULT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+CREATE TABLE shop (shop_id int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY, shop_owner varchar(255) DEFAULT NULL, shop_history varchar(255) DEFAULT NULL, shop_mission varchar(255) DEFAULT NULL, shop_vision varchar(255) DEFAULT NULL, shop_img_path varchar(255) DEFAULT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
