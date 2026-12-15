@@ -21,3 +21,6 @@ Serve the project using a PHP-capable local server such as XAMPP, configure the 
 
 ## Status
 Educational prototype; a shopping cart is not a production payment or fulfillment service.
+
+## Database and configuration
+Copy `.env.example` to `.env` in the repository root. Set the database credentials and import a schema-only copy of the supplied elibrary SQL export into a fresh database. The schema covers books, categories, users, saved books, shop profiles and feedback. Do not use the original data-bearing export in a public repository.
